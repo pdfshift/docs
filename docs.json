@@ -89,7 +89,8 @@
                 "expanded": false,
                 "pages": [
                   "docs/saving/to-s3",
-                  "docs/saving/to-gs"
+                  "docs/saving/to-gs",
+                  "docs/saving/to-r2"
                 ]
               },
               "docs/varying-responses",
