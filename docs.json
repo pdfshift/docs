@@ -37,6 +37,7 @@
               {
                 "group": "Credits",
                 "pages": [
+                  "GET /credits/pricing",
                   "GET /credits/usage"
                 ]
               },
