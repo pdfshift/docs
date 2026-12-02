@@ -45,3 +45,19 @@ In case there is any error while processing your document, we will instead send 
     }
 }
 ```
+
+
+## Verifying Webhooks
+
+Every webhook we send carries two headers:
+
+ * `X-PDFShift-Timestamp`: The Unix time in seconds when it was sent
+ * `X-PDFShift-Signature`: A hex HMAC-SHA256 of the timestamp followed by your API key, with your API key as the signing key.
+
+For example, with the key `sk_abcde` and the timestamp `1796133034`, we merge the two, which become `1796133034sk_abcde`.
+The resulting signature is then `1e13c2e786a0cc042b4af3cc8dd111d62152e6d0eb3cfc3531c6a65e627d533a`.
+
+Compute it on your server, compare it with a constant-time comparison, and refuse timestamps older than 5 minutes.
+Each retry is sent with a new timestamp and signature.
+
+For a full Node.js receiver, see https://pdfshift.io/guides/batch-pdf-generation-webhooks/.
