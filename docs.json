@@ -61,6 +61,7 @@
               {
                 "group": "API Keys",
                 "pages": [
+                  "get /account/api",
                   "POST /account/api",
                   "PUT /account/api/{key}",
                   "POST /account/api/{key}/enable",
