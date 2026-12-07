@@ -65,7 +65,8 @@
                   "POST /account/api",
                   "PUT /account/api/{key}",
                   "POST /account/api/{key}/enable",
-                  "POST /account/api/{key}/disable"
+                  "POST /account/api/{key}/disable",
+                  "DELETE /account/api/{key}"
                 ]
               },
               {
