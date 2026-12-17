@@ -10,18 +10,17 @@ Send your key using the following HTTP header:
 
 `X-API-Key: sk_xxxxxx.....`
 
-
 <Warning>
-If the `X-API-Key` header is **absent**, **empty**, or **malformed**, the API will treat the request as coming from a **free account**.
+If the `X-API-Key` header is **absent**, **empty**, or **malformed**, the API treats it as a request without an API key.
 
-Free accounts are subject to **more restricted limits and capabilities** than authenticated requests.
+Requests without an API key are subject to **more restricted limits**.
 </Warning>
 
 
-Free or unauthenticated account limits
---------------------------------------
+Limits without an API key
+-------------------------
 
-Free (or unauthenticated) accounts can access the same PDFShift endpoint to convert a document, but with very restricted usage.
+Requests without an API key can access the same PDFShift endpoint to convert a document, but with very restricted usage.
 
 Specifically:
 
@@ -30,6 +29,8 @@ Specifically:
 3. Requests have a shorter timeout of **30 seconds**.
 4. You can only do **up to 10 conversions per day**.
 4. Parallel requests are not allowed.
+
+With an API key, even on the free plan (50 credits a month), there is no watermark and files can be up to 15 MB.
 
 If you believe you are sending your API key using the `X-API-Key` header but are still seeing these restrictions, it likely means the request is malformed (for example, the header name is incorrect or the key is not properly formatted).
 
